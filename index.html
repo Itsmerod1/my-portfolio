@@ -1,0 +1,454 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Roderick N. Sarmiento | Portfolio</title>
+
+  <meta name="description" content="Portfolio of Roderick N. Sarmiento (rodx), BSIT student specializing in Database System Technology.">
+  <meta name="theme-color" content="#ec4899">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Roderick N. Sarmiento | Portfolio">
+  <meta property="og:description" content="Portfolio of Roderick N. Sarmiento (rodx), BSIT student specializing in Database System Technology.">
+
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
+
+  <script>
+    try {
+      document.documentElement.dataset.theme =
+        localStorage.getItem('theme') ||
+        (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    } catch (e) {
+      document.documentElement.dataset.theme = 'light';
+    }
+  </script>
+
+  <link rel="stylesheet" href="/assets/css/theme.css">
+  <link rel="stylesheet" href="/assets/css/public.css">
+</head>
+
+<body>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <nav class="container nav" aria-label="Main">
+
+      <a class="logo" href="#home" aria-label="Home">
+        <span class="logo-mark" data-logo-mark>R</span>
+        <span data-logo-name>rodx</span>
+      </a>
+
+      <ul class="nav-links" id="nav-links">
+        <li data-section="home">
+          <a href="#home">Home</a>
+        </li>
+
+        <li data-section="about">
+          <a href="#about">About</a>
+        </li>
+
+        <li data-section="skills">
+          <a href="#skills">Skills</a>
+        </li>
+
+        <li data-section="projects">
+          <a href="#projects">Projects</a>
+        </li>
+
+        <li data-section="certificates">
+          <a href="#certificates">Certificates</a>
+        </li>
+
+        <li data-section="contact">
+          <a href="#contact">Contact</a>
+        </li>
+      </ul>
+
+      <div class="nav-actions">
+
+        <button
+          class="btn btn-ghost btn-icon"
+          type="button"
+          data-theme-toggle>
+        </button>
+
+        <button
+          class="btn btn-ghost btn-icon nav-burger"
+          id="burger"
+          type="button"
+          aria-label="Toggle menu"
+          aria-expanded="false"
+          aria-controls="nav-links">
+        </button>
+
+      </div>
+    </nav>
+  </header>
+
+  <!-- CONFIGURATION NOTICE -->
+  <div class="container" id="config-banner" hidden>
+    <p class="form-status bad" style="margin-top:1rem">
+      Supabase isn't configured yet. Open
+      <code>config/supabase.js</code>
+      and add your Project URL and anon key.
+    </p>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <main id="main">
+
+    <!-- HOME -->
+    <section
+      class="hero section"
+      id="home"
+      data-section="home"
+      aria-labelledby="hero-name">
+
+      <div class="container hero-grid">
+
+        <div>
+          <h1 id="hero-name">&nbsp;</h1>
+
+          <div class="handle" id="hero-handle" hidden></div>
+
+          <div class="typing" aria-live="off">
+            <span id="typed"></span>
+            <span class="caret" aria-hidden="true"></span>
+          </div>
+
+          <p class="lead" id="hero-lead"></p>
+
+          <div class="hero-cta">
+
+            <a class="btn btn-primary btn-lg" href="#projects">
+              View My Projects
+            </a>
+
+            <a
+              class="btn btn-lg"
+              id="cv-btn"
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+              download
+              hidden>
+              Download My CV
+            </a>
+
+            <a class="btn btn-lg" href="#contact">
+              Contact Me
+            </a>
+
+          </div>
+        </div>
+
+        <div class="avatar-wrap" id="avatar-wrap"></div>
+
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section
+      class="section alt"
+      id="about"
+      data-section="about"
+      aria-labelledby="about-h">
+
+      <div class="container">
+
+        <div class="section-head">
+          <h2 id="about-h">About Me</h2>
+        </div>
+
+        <p class="lead about-description" id="about-lead">
+          Hi! I'm <strong>Roderick N. Sarmiento</strong>, a
+          <em>Bachelor of Science in Information Technology</em> student
+          at <strong>Nueva Ecija University of Science and Technology
+          – San Isidro Campus</strong>, specializing in
+          <em>Database System Technology.</em>
+
+          <br><br>
+
+          I am an <strong>aspiring IT professional</strong> with a passion
+          for <em>technology, web development, and database management.</em>
+          I enjoy learning new programming languages, exploring modern
+          technologies, and building projects that solve real-world problems.
+
+          <br><br>
+
+          Throughout my academic journey, I have gained experience in
+          developing <strong>web-based and desktop applications</strong>,
+          designing databases, and working with different programming tools
+          and technologies. I always look for opportunities to improve my
+          <em>technical skills, creativity, and problem-solving abilities.</em>
+
+          <br><br>
+
+          I believe that every project is an opportunity to
+          <em>learn, grow, and become better.</em> My goal is to become
+          a skilled IT professional who creates
+          <strong>useful, reliable, and meaningful digital solutions.</strong>
+        </p>
+
+        <div id="about-body" class="about-grid">
+
+          <div class="about-text" id="about-text"></div>
+
+          <div class="info-list" id="about-cards"></div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section
+      class="section"
+      id="skills"
+      data-section="skills"
+      aria-labelledby="skills-h">
+
+      <div class="container">
+
+        <div class="section-head">
+          <h2 id="skills-h">Skills</h2>
+          <p>Languages, frameworks and tools I work with.</p>
+        </div>
+
+        <div id="skills-body">
+          <div class="skill-groups">
+            <div class="skeleton" style="height:180px"></div>
+            <div class="skeleton" style="height:180px"></div>
+            <div class="skeleton" style="height:180px"></div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section
+      class="section alt"
+      id="projects"
+      data-section="projects"
+      aria-labelledby="projects-h">
+
+      <div class="container">
+
+        <div class="section-head">
+          <h2 id="projects-h">Projects</h2>
+          <p>Things I've built. <span id="project-count"></span></p>
+        </div>
+
+        <div class="toolbar" role="search">
+
+          <div class="search">
+            <label class="sr-only" for="search">Search projects</label>
+            <span data-search-icon></span>
+
+            <input
+              id="search"
+              class="input"
+              type="search"
+              placeholder="Search projects or technologies"
+              autocomplete="off">
+          </div>
+
+          <div>
+            <label class="sr-only" for="filter-category">
+              Filter by category
+            </label>
+
+            <select id="filter-category" class="input">
+              <option value="">All categories</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="sr-only" for="sort">Sort projects</label>
+
+            <select id="sort" class="input">
+              <option value="newest">Newest first</option>
+              <option value="oldest">Oldest first</option>
+              <option value="title">Title A to Z</option>
+            </select>
+          </div>
+
+          <label class="check">
+            <input type="checkbox" id="featured-only">
+            Featured only
+          </label>
+
+        </div>
+
+        <div id="projects-body">
+          <div class="project-grid">
+            <div class="skeleton" style="height:360px"></div>
+            <div class="skeleton" style="height:360px"></div>
+            <div class="skeleton" style="height:360px"></div>
+          </div>
+        </div>
+
+        <div class="load-more" hidden>
+          <button class="btn" id="load-more" type="button">
+            Show more projects
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- CERTIFICATES -->
+    <section
+      class="section"
+      id="certificates"
+      data-section="certificates"
+      aria-labelledby="certs-h">
+
+      <div class="container">
+
+        <div class="section-head">
+          <h2 id="certs-h">Certificates and achievements</h2>
+        </div>
+
+        <div id="certs-body">
+          <div class="cert-grid">
+            <div class="skeleton" style="height:300px"></div>
+            <div class="skeleton" style="height:300px"></div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section
+      class="section alt"
+      id="contact"
+      data-section="contact"
+      aria-labelledby="contact-h">
+
+      <div class="container contact-grid">
+
+        <div>
+
+          <div class="section-head">
+            <h2 id="contact-h">Get in touch</h2>
+            <p>Send me a message and I'll reply by email.</p>
+          </div>
+
+          <ul class="contact-list" id="contact-list"></ul>
+
+          <div class="social-row" id="contact-social"></div>
+
+        </div>
+
+        <form
+          class="card contact-form"
+          id="contact-form"
+          novalidate>
+
+          <div
+            id="form-status"
+            role="status"
+            aria-live="polite"
+            hidden>
+          </div>
+
+          <div class="field">
+            <label for="full_name">Full name</label>
+            <input
+              class="input"
+              id="full_name"
+              name="full_name"
+              autocomplete="name"
+              maxlength="100"
+              required>
+            <div class="error" id="err-full_name"></div>
+          </div>
+
+          <div class="field">
+            <label for="email">Email address</label>
+            <input
+              class="input"
+              id="email"
+              name="email"
+              type="email"
+              autocomplete="email"
+              maxlength="254"
+              required>
+            <div class="error" id="err-email"></div>
+          </div>
+
+          <div class="field">
+            <label for="subject">Subject</label>
+            <input
+              class="input"
+              id="subject"
+              name="subject"
+              maxlength="150"
+              required>
+            <div class="error" id="err-subject"></div>
+          </div>
+
+          <div class="field">
+            <label for="message">Message</label>
+            <textarea
+              class="input"
+              id="message"
+              name="message"
+              rows="5"
+              maxlength="5000"
+              required></textarea>
+            <div class="error" id="err-message"></div>
+          </div>
+
+          <div class="hp" aria-hidden="true">
+            <label>
+              Leave this empty
+              <input
+                name="website"
+                tabindex="-1"
+                autocomplete="off">
+            </label>
+          </div>
+
+          <button
+            class="btn btn-primary btn-lg"
+            id="send-btn"
+            type="submit">
+            Send message
+          </button>
+
+        </form>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-grid" id="footer-content"></div>
+  </footer>
+
+  <!-- BACK TO TOP -->
+  <button
+    class="btn btn-primary btn-icon to-top"
+    id="toTop"
+    type="button"
+    aria-label="Back to top">
+  </button>
+
+  <!-- PUBLIC JAVASCRIPT -->
+  <script type="module" src="/assets/js/public/main.js"></script>
+
+</body>
+</html>

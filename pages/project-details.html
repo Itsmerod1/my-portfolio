@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Project | Portfolio</title>
+  <meta name="description" content="Project details.">
+  <meta name="theme-color" content="#ec4899">
+  <meta property="og:type" content="article">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){document.documentElement.dataset.theme='light'}</script>
+  <link rel="stylesheet" href="/assets/css/theme.css">
+  <link rel="stylesheet" href="/assets/css/public.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <nav class="container nav" aria-label="Main">
+      <a class="logo" href="/" aria-label="Home"><span class="logo-mark" data-logo-mark>R</span><span data-logo-name>rodx</span></a>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="/#home">Home</a></li>
+        <li data-section="about"><a href="/#about">About</a></li>
+        <li data-section="skills"><a href="/#skills">Skills</a></li>
+        <li data-section="projects"><a href="/#projects">Projects</a></li>
+        <li data-section="certificates"><a href="/#certificates">Certificates</a></li>
+        <li data-section="contact"><a href="/#contact">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="btn btn-ghost btn-icon" type="button" data-theme-toggle></button>
+        <button class="btn btn-ghost btn-icon nav-burger" id="burger" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-links"></button>
+      </div>
+    </nav>
+  </header>
+  <main id="main" class="detail">
+    <div class="container" id="detail-root">
+      <div class="skeleton" style="height:36px;width:50%;margin-bottom:1rem"></div>
+      <div class="skeleton" style="height:360px"></div>
+    </div>
+  </main>
+  <footer class="site-footer"><div class="container footer-grid" id="footer-content"></div></footer>
+  <button class="btn btn-primary btn-icon to-top" id="toTop" type="button" aria-label="Back to top"></button>
+  <script type="module" src="/assets/js/public/project-details.js"></script>
+</body>
+</html>
