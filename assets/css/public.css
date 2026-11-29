@@ -1246,3 +1246,111 @@ main > #home {
     transition-duration: .01ms !important;
   }
 }
+
+/* =========================================================
+   FINAL SECTION ALIGNMENT FIX
+   About Me to Projects
+========================================================= */
+
+/* Consistent section layout */
+main > section.section:not(#home) {
+  min-height: auto;
+  height: auto;
+  padding: 65px 0;
+}
+
+/* Consistent container */
+main > section.section:not(#home) > .container {
+  width: min(1120px, calc(100% - 40px));
+  margin-left: auto;
+  margin-right: auto;
+  box-sizing: border-box;
+}
+
+/* Consistent section headings */
+main > section.section:not(#home) .section-head {
+  width: 100%;
+  max-width: 720px;
+  margin: 0 0 2rem;
+  text-align: left;
+}
+
+main > section.section:not(#home) .section-head h2,
+main > section.section:not(#home) .section-head p {
+  text-align: left;
+}
+
+/* About */
+#about .about-grid {
+  width: 100%;
+  align-items: start;
+  gap: 2rem;
+}
+
+/* Skills */
+#skills .skill-groups {
+  width: 100%;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+}
+
+/* Projects */
+#projects .toolbar,
+#projects .project-grid {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+#projects .project-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+}
+
+/* Certificates */
+#certificates .cert-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+}
+
+/* Consistent card sizing */
+#skills .skill-group,
+#projects .project-card,
+#certificates .cert-card {
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+  #skills .skill-groups,
+  #projects .project-grid,
+  #certificates .cert-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  main > section.section:not(#home) {
+    padding: 42px 0;
+  }
+
+  main > section.section:not(#home) > .container {
+    width: calc(100% - 28px);
+  }
+
+  #about .about-grid,
+  #skills .skill-groups,
+  #projects .project-grid,
+  #certificates .cert-grid {
+    grid-template-columns: 1fr;
+  }
+
+  #projects .toolbar {
+    grid-template-columns: 1fr;
+  }
+
+  #projects .search {
+    grid-column: auto;
+  }
+}
