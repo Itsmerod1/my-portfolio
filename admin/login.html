@@ -1,34 +1,397 @@
+
 <!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <title>Admin login</title>
+
+  <title>Admin Login | Portfolio</title>
+
   <link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
-  <script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){document.documentElement.dataset.theme='light'}</script>
+
+  <script>
+    try {
+      document.documentElement.dataset.theme =
+        localStorage.getItem('theme') ||
+        (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    } catch (e) {
+      document.documentElement.dataset.theme = 'light';
+    }
+  </script>
+
   <link rel="stylesheet" href="/assets/css/theme.css">
   <link rel="stylesheet" href="/assets/css/public.css">
   <link rel="stylesheet" href="/assets/css/admin.css">
+
+  <style>
+    /* =========================================
+       ADMIN LOGIN PAGE
+    ========================================= */
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      min-height: 100svh;
+      margin: 0;
+      font-family: var(--font);
+      background: var(--bg-subtle);
+    }
+
+    .login-wrap {
+      position: relative;
+      display: grid;
+      place-items: center;
+      min-height: 100vh;
+      min-height: 100svh;
+      padding: 24px;
+      overflow: hidden;
+      isolation: isolate;
+    }
+
+    .login-wrap::before,
+    .login-wrap::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      width: 380px;
+      height: 380px;
+      border-radius: 50%;
+      background: var(--accent);
+      opacity: .08;
+      filter: blur(80px);
+      pointer-events: none;
+    }
+
+    .login-wrap::before {
+      top: -150px;
+      left: -120px;
+    }
+
+    .login-wrap::after {
+      right: -120px;
+      bottom: -160px;
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 440px;
+      padding: clamp(25px, 5vw, 40px);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      background: var(--bg);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, .08);
+    }
+
+    .login-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+      margin-bottom: 38px;
+    }
+
+    .login-brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .login-brand .logo-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 13px;
+      font-size: 1rem;
+    }
+
+    .login-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 11px;
+      border-radius: 30px;
+      background: var(--accent-soft);
+      color: var(--accent-text);
+      font-size: .75rem;
+      font-weight: 700;
+      margin-bottom: 15px;
+    }
+
+    .login-card h1 {
+      margin: 0 0 10px;
+      color: var(--text);
+      font-size: clamp(1.8rem, 5vw, 2.2rem);
+      letter-spacing: -.04em;
+      line-height: 1.2;
+    }
+
+    .login-description {
+      margin: 0 0 28px;
+      color: var(--muted);
+      font-size: .93rem;
+      line-height: 1.7;
+    }
+
+    #login-form {
+      display: grid;
+      gap: 19px;
+    }
+
+    #login-form .field {
+      display: grid;
+      gap: 8px;
+    }
+
+    #login-form label {
+      color: var(--text);
+      font-size: .88rem;
+      font-weight: 650;
+    }
+
+    #login-form .input {
+      width: 100%;
+      min-height: 49px;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--bg);
+      color: var(--text);
+      font-size: .94rem;
+      transition: border-color .2s, box-shadow .2s;
+    }
+
+    #login-form .input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    #login-form .input::placeholder {
+      color: var(--muted);
+      opacity: .7;
+    }
+
+    .password-wrap {
+      position: relative;
+    }
+
+    .password-wrap .input {
+      padding-right: 48px !important;
+    }
+
+    .password-toggle {
+      position: absolute;
+      top: 50%;
+      right: 13px;
+      transform: translateY(-50%);
+      border: 0;
+      padding: 5px;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      font-size: .8rem;
+      font-weight: 600;
+    }
+
+    .password-toggle:hover {
+      color: var(--accent-text);
+    }
+
+    #login-btn {
+      width: 100%;
+      min-height: 49px;
+      margin-top: 5px;
+      border-radius: 10px;
+      justify-content: center;
+      font-weight: 700;
+      transition: transform .2s, box-shadow .2s;
+    }
+
+    #login-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, .12);
+    }
+
+    #login-status:not([hidden]) {
+      margin-bottom: 20px;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: .88rem;
+      line-height: 1.5;
+    }
+
+    .login-footer {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      margin-top: 27px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border-soft);
+      font-size: .86rem;
+      color: var(--muted);
+    }
+
+    .login-footer a {
+      color: var(--accent-text);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .login-footer a:hover {
+      text-decoration: underline;
+    }
+
+    .login-security {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      margin-top: 22px;
+      color: var(--muted);
+      font-size: .76rem;
+    }
+
+    @media (max-width: 480px) {
+      .login-wrap {
+        padding: 16px;
+      }
+
+      .login-card {
+        padding: 25px 21px;
+        border-radius: 16px;
+      }
+
+      .login-top {
+        margin-bottom: 30px;
+      }
+    }
+  </style>
 </head>
+
 <body>
+
   <main class="login-wrap">
-    <div class="card login-card">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem">
-        <span class="logo"><span class="logo-mark">rx</span><span>Admin</span></span>
-        <button class="btn btn-ghost btn-icon" type="button" data-theme-toggle></button>
+
+    <section class="card login-card">
+
+      <div class="login-top">
+
+        <div class="login-brand">
+          <span class="logo-mark">rx</span>
+          <span>Portfolio Admin</span>
+        </div>
+
+        <button
+          class="btn btn-ghost btn-icon"
+          type="button"
+          data-theme-toggle
+          aria-label="Toggle theme">
+        </button>
+
       </div>
-      <h1>Sign in</h1>
-      <p class="muted">Only the site owner can access the dashboard.</p>
+
+      <div class="login-label">
+        <span>●</span>
+        ADMINISTRATOR ACCESS
+      </div>
+
+      <h1>Welcome back!</h1>
+
+      <p class="login-description">
+        Sign in to manage your portfolio, projects, certificates,
+        skills, and website settings.
+      </p>
+
       <div id="login-status" role="alert" hidden></div>
+
       <form id="login-form" novalidate>
-        <div class="field"><label for="email">Email</label><input class="input" id="email" name="email" type="email" autocomplete="username" required></div>
-        <div class="field"><label for="password">Password</label><input class="input" id="password" name="password" type="password" autocomplete="current-password" required></div>
-        <button class="btn btn-primary btn-lg" id="login-btn" type="submit" style="width:100%">Sign in</button>
+
+        <div class="field">
+          <label for="email">Email address</label>
+
+          <input
+            class="input"
+            id="email"
+            name="email"
+            type="email"
+            placeholder="Enter your email"
+            autocomplete="username"
+            required>
+        </div>
+
+        <div class="field">
+          <label for="password">Password</label>
+
+          <div class="password-wrap">
+
+            <input
+              class="input"
+              id="password"
+              name="password"
+              type="password"
+              placeholder="Enter your password"
+              autocomplete="current-password"
+              required>
+
+            <button
+              class="password-toggle"
+              type="button"
+              id="toggle-password"
+              aria-label="Show password">
+              Show
+            </button>
+
+          </div>
+        </div>
+
+        <button
+          class="btn btn-primary btn-lg"
+          id="login-btn"
+          type="submit">
+          Sign in to dashboard
+        </button>
+
       </form>
-      <p style="margin:1.2rem 0 0;font-size:.88rem"><a href="/">Back to the website</a></p>
-    </div>
+
+      <div class="login-footer">
+        <span>←</span>
+        <a href="/">Back to website</a>
+      </div>
+
+      <div class="login-security">
+        <span>🔒</span>
+        <span>Secure administrator login</span>
+      </div>
+
+    </section>
+
   </main>
+
+  <script>
+    const passwordInput = document.getElementById('password');
+    const togglePassword = document.getElementById('toggle-password');
+
+    togglePassword.addEventListener('click', () => {
+      const isPassword = passwordInput.type === 'password';
+
+      passwordInput.type = isPassword ? 'text' : 'password';
+      togglePassword.textContent = isPassword ? 'Hide' : 'Show';
+      togglePassword.setAttribute(
+        'aria-label',
+        isPassword ? 'Hide password' : 'Show password'
+      );
+    });
+  </script>
+
   <script type="module" src="/assets/js/admin/login.js"></script>
+
 </body>
 </html>
